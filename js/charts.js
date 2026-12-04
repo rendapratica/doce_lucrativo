@@ -3,13 +3,13 @@
   'use strict';
   const DL = (global.DL = global.DL || {});
   const inst = {};
-  const COLORS = ['#b9763f', '#c9a24b', '#7a4a2e', '#e6c878', '#4a2c1d', '#d9a679', '#8f6b3f', '#a3541f'];
+  const COLORS = ['#f28c0f', '#5c2d12', '#e0701a', '#ffb85c', '#8f512a', '#d9730a', '#c49a6c', '#3a1a09'];
   const money = (n) => new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(n);
 
   function ready() {
     if (typeof global.Chart === 'undefined') return false;
     global.Chart.defaults.font.family = "'Nunito', system-ui, sans-serif";
-    global.Chart.defaults.color = '#85694f';
+    global.Chart.defaults.color = '#86664a';
     return true;
   }
   function draw(id, cfg) {
@@ -23,8 +23,8 @@
 
   // Faturamento (barras) × despesas (linha)
   function revenue(id, ser, withExpenses) {
-    const ds = [{ type: 'bar', label: 'Faturamento', data: ser.revenue, backgroundColor: '#c9a24b', hoverBackgroundColor: '#b08a34', borderRadius: 5, maxBarThickness: 28 }];
-    if (withExpenses) ds.push({ type: 'bar', label: 'Despesas', data: ser.expenses, backgroundColor: '#7a4a2e', hoverBackgroundColor: '#4a2c1d', borderRadius: 5, maxBarThickness: 28 });
+    const ds = [{ type: 'bar', label: 'Faturamento', data: ser.revenue, backgroundColor: '#f28c0f', hoverBackgroundColor: '#d9730a', borderRadius: 5, maxBarThickness: 28 }];
+    if (withExpenses) ds.push({ type: 'bar', label: 'Despesas', data: ser.expenses, backgroundColor: '#5c2d12', hoverBackgroundColor: '#3a1a09', borderRadius: 5, maxBarThickness: 28 });
     return draw(id, {
       data: { labels: ser.labels, datasets: ds },
       options: {

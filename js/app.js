@@ -158,16 +158,16 @@
     ['receitas', 'receitas.html', 'Receitas', 'book'], ['backup', 'backup.html', 'Backup e ajustes', 'shield'],
   ];
   const BOTTOM = [['dashboard', 'Painel', 'chart'], ['vendas', 'Vendas', 'cart'], ['producao', 'Produção', 'cake'], ['receitas', 'Receitas', 'book']];
-  const LOGO = '<svg class="brand-logo" viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e6c878"/><stop offset="1" stop-color="#b08a34"/></linearGradient></defs><circle cx="24" cy="24" r="23" fill="#3b2216" stroke="url(#lg)" stroke-width="2"/><path d="M13 27c0-6 5-11 11-11s11 5 11 11H13Z" fill="url(#lg)"/><path d="M12 28h24l-2.4 8.5a3 3 0 0 1-2.9 2.2H17.3a3 3 0 0 1-2.9-2.2Z" fill="#fbf5ea"/><path d="M18 29l1.4 9M24 29v9.5M30 29l-1.4 9" stroke="#c9a24b" stroke-width="1.4"/><circle cx="24" cy="13.5" r="3" fill="#b9763f"/></svg>';
+  const LOGO = '<img class="brand-logo" src="img/brand/brand-mark-48.png" width="46" height="46" alt="">';
 
   function buildShell(page, title, sub) {
     const main = $('#content');
     const shell = doc.createElement('div'); shell.className = 'shell';
-    const side = '<aside class="sidebar" id="sidebar" aria-label="Menu principal"><a class="brand" href="index.html">' + LOGO + '<span><span class="brand-name">Doce Lucrativo</span><br><span class="brand-tag">Receitas &amp; gestão</span></span></a><nav class="nav">' +
+    const side = '<aside class="sidebar" id="sidebar" aria-label="Menu principal"><a class="brand" href="index.html">' + LOGO + '<span><span class="brand-name">Renda Prática</span><br><span class="brand-tag">Doce Lucrativo</span></span></a><nav class="nav">' +
       NAV.map((n, i) => (i === 1 || i === 8 ? '<div class="nav-sep"></div>' : '') + '<a href="' + n[1] + '"' + (n[0] === page ? ' class="active" aria-current="page"' : '') + '>' + icon(n[3]) + '<span>' + n[2] + '</span></a>').join('') +
       '</nav><div class="side-foot"><div id="side-mode"></div><p class="small" style="margin:12px 4px 0">Seus dados ficam salvos neste aparelho. Faça backup com frequência.</p></div></aside><div class="backdrop" id="backdrop"></div>';
     const col = doc.createElement('div'); col.className = 'main-col';
-    col.innerHTML = '<header class="topbar"><button class="btn ghost icon-only menu-btn" id="menu-btn" type="button" aria-label="Abrir menu" aria-controls="sidebar">' + icon('menu') + '</button><div class="grow"><h1>' + esc(title) + '</h1>' + (sub ? '<p class="sub">' + esc(sub) + '</p>' : '') + '</div><span id="mode-pill"></span></header><div id="banner"></div>';
+    col.innerHTML = '<header class="topbar"><button class="btn ghost icon-only menu-btn" id="menu-btn" type="button" aria-label="Abrir menu" aria-controls="sidebar">' + icon('menu') + '</button><div class="grow"><h1>' + esc(title) + '</h1>' + (sub ? '<p class="sub">' + esc(sub) + '</p>' : '') + '</div><span id="mode-pill"></span></header><div id="banner"></div><div id="lic-banner"></div>';
     col.appendChild(main);
     shell.innerHTML = side; shell.appendChild(col);
     const bn = doc.createElement('nav'); bn.className = 'bottomnav'; bn.setAttribute('aria-label', 'Atalhos');
@@ -212,13 +212,19 @@
   });
 
   /* ---------- Inicialização das páginas ---------- */
+  function registerSW() { if ('serviceWorker' in global.navigator && /^https:$|^http:$/.test(global.location.protocol) && !/^(localhost|127\.0\.0\.1)$/.test(global.location.hostname)) global.navigator.serviceWorker.register('sw.js').catch(() => {}); }
   async function boot(init) {
+    registerSW();
     const body = doc.body, page = body.dataset.page || '';
-    buildShell(page, body.dataset.title || 'Doce Lucrativo', body.dataset.sub || '');
+    buildShell(page, body.dataset.title || 'Renda Prática', body.dataset.sub || '');
     wireDialogs();
     const content = $('#content');
     try {
-      if (DL.auth) { const a = await DL.auth.guard(); if (!a.allowed) { content.innerHTML = a.html; return; } }
+      if (DL.license) {
+        const a = await DL.license.guard();
+        if (!a.allowed) { body.classList.add('locked'); content.innerHTML = a.html; if (a.mount) a.mount(content); return; }
+        const lb = $('#lic-banner'); if (lb && a.notice) lb.innerHTML = a.notice;
+      }
       await DL.demo.ensure();
       await DL.db.open();
       await init();

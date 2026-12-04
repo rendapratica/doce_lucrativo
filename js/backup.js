@@ -19,7 +19,7 @@
     try {
       const b = await DL.backup.build();
       const stamp = new Date().toISOString().slice(0, 16).replace(/[:T]/g, '-');
-      DL.ui.download('doce-lucrativo-backup-' + (DL.mode.isDemo() ? 'demo-' : '') + stamp + '.json', JSON.stringify(b, null, 2), 'application/json;charset=utf-8');
+      DL.ui.download('renda-pratica-backup-' + (DL.mode.isDemo() ? 'demo-' : '') + stamp + '.json', JSON.stringify(b, null, 2), 'application/json;charset=utf-8');
       if (!DL.mode.isDemo()) await DL.db.setSetting('lastBackupAt', Date.now());
       DL.ui.toast('Backup gerado. Guarde o arquivo em local seguro.', 'ok');
       await refreshInfo();
@@ -71,12 +71,7 @@
     $('#danger').hidden = demo;
   }
 
-  function renderAuth() {
-    const a = DL.auth.config;
-    $('#auth-info').innerHTML = a.enabled
-      ? '<p class="muted">Login individual ativo. O acesso é confirmado em <code>' + esc(a.endpoint) + '</code>.</p>'
-      : '<p class="muted">Acesso <b>local e sem login</b>. O sistema funciona sozinho neste navegador. A estrutura para login individual e liberação por compra aprovada na Hotmart já está preparada (arquivo <code>js/auth.js</code> e guia <code>docs/HOTMART.md</code>).</p><p class="hint">Nenhuma senha ou chave de integração é guardada no navegador.</p>';
-  }
+  function renderAuth() { return DL.license.renderInfo($('#auth-info')); }
 
   DL.ui.boot(async function () {
     $('#btn-export').innerHTML = icon('download') + ' Baixar backup completo';
@@ -85,6 +80,6 @@
     $('#btn-export').addEventListener('click', doExport);
     $('#f-file').addEventListener('change', onFile);
     $('#btn-wipe').addEventListener('click', wipe);
-    renderDemo(); renderAuth(); await refreshInfo();
+    renderDemo(); await refreshInfo(); renderAuth();
   });
 })();
