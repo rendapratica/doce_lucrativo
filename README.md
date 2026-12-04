@@ -9,8 +9,8 @@ Plataforma de receitas e gestão para pequenos negócios de doces. HTML, CSS e J
 
 Para testar no computador, não abra o arquivo direto: rode `python3 -m http.server 8000` na pasta e acesse `http://localhost:8000`.
 
-## Licença (Hotmart)
-O site só abre com uma chave válida, gerada pelo servidor em `../servidor_licencas` a cada compra aprovada. Passo a passo completo em **`../GUIA_HOTMART.md`**. Enquanto `js/config.js` não for preenchido, o site publicado mostra “Licenciamento não configurado” (em `localhost` ele abre livre, para você testar).
+## Acesso
+O app abre direto, sem chave de licença. O cliente recebe o link (por exemplo, num PDF entregue pela Hotmart) e usa. Os dados ficam no aparelho de cada pessoa.
 
 ## Estrutura
 | Arquivo | Função |
@@ -28,10 +28,9 @@ O site só abre com uma chave válida, gerada pelo servidor em `../servidor_lice
 | `js/calc.js` | Cálculos e datas (funções puras, testadas) |
 | `js/database.js` | IndexedDB, validações, regras de estoque, backup, demonstração |
 | `js/app.js` · `js/art.js` · `js/charts.js` | Menu, diálogos, ilustrações e gráficos |
-| `js/config.js` · `js/license.js` | Licença por chave (1 ano, 1 computador + 1 celular) e tela de ativação |
 | `manifest.webmanifest` · `sw.js` | Instalar como app no celular/computador e abrir sem internet |
 | `img/brand/` | Logo e ícones da Renda Prática |
-| `tests/` | Testes automáticos (`core.test.js`, `license.test.js`) |
+| `tests/` | Testes automáticos (`core.test.js`) |
 
 ## Como as contas fecham
 - **Faturamento** = soma das vendas do período.
@@ -46,5 +45,4 @@ Veja o comentário no topo de `js/recipes-data.js`. As receitas embutidas aparec
 ```
 npm i fake-indexeddb
 node tests/core.test.js      # núcleo (precisa de fake-indexeddb)
-node tests/license.test.js   # app ⇄ servidor de licenças, em memória
 ```

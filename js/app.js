@@ -167,7 +167,7 @@
       NAV.map((n, i) => (i === 1 || i === 8 ? '<div class="nav-sep"></div>' : '') + '<a href="' + n[1] + '"' + (n[0] === page ? ' class="active" aria-current="page"' : '') + '>' + icon(n[3]) + '<span>' + n[2] + '</span></a>').join('') +
       '</nav><div class="side-foot"><div id="side-mode"></div><p class="small" style="margin:12px 4px 0">Seus dados ficam salvos neste aparelho. Faça backup com frequência.</p></div></aside><div class="backdrop" id="backdrop"></div>';
     const col = doc.createElement('div'); col.className = 'main-col';
-    col.innerHTML = '<header class="topbar"><button class="btn ghost icon-only menu-btn" id="menu-btn" type="button" aria-label="Abrir menu" aria-controls="sidebar">' + icon('menu') + '</button><div class="grow"><h1>' + esc(title) + '</h1>' + (sub ? '<p class="sub">' + esc(sub) + '</p>' : '') + '</div><span id="mode-pill"></span></header><div id="banner"></div><div id="lic-banner"></div>';
+    col.innerHTML = '<header class="topbar"><button class="btn ghost icon-only menu-btn" id="menu-btn" type="button" aria-label="Abrir menu" aria-controls="sidebar">' + icon('menu') + '</button><div class="grow"><h1>' + esc(title) + '</h1>' + (sub ? '<p class="sub">' + esc(sub) + '</p>' : '') + '</div><span id="mode-pill"></span></header><div id="banner"></div>';
     col.appendChild(main);
     shell.innerHTML = side; shell.appendChild(col);
     const bn = doc.createElement('nav'); bn.className = 'bottomnav'; bn.setAttribute('aria-label', 'Atalhos');
@@ -220,11 +220,6 @@
     wireDialogs();
     const content = $('#content');
     try {
-      if (DL.license) {
-        const a = await DL.license.guard();
-        if (!a.allowed) { body.classList.add('locked'); content.innerHTML = a.html; if (a.mount) a.mount(content); return; }
-        const lb = $('#lic-banner'); if (lb && a.notice) lb.innerHTML = a.notice;
-      }
       await DL.demo.ensure();
       await DL.db.open();
       await init();
