@@ -71,6 +71,8 @@
     $('#danger').hidden = demo;
   }
 
+  function renderAuth() { return DL.license.renderInfo($('#auth-info')); }
+
   DL.ui.boot(async function () {
     $('#btn-export').innerHTML = icon('download') + ' Baixar backup completo';
     $('#file-label').innerHTML = icon('upload') + ' Escolher arquivo de backup';
@@ -78,6 +80,6 @@
     $('#btn-export').addEventListener('click', doExport);
     $('#f-file').addEventListener('change', onFile);
     $('#btn-wipe').addEventListener('click', wipe);
-    renderDemo(); await refreshInfo();
+    renderDemo(); await refreshInfo(); renderAuth();
   });
 })();
